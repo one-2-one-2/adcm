@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADCM Industrial · Guía de marca</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0B2A4A;--acero:#6B7785;--ambar:#E8871E;--fondo:#fff;--suave:#F1F3F5;--texto:#1D2733;--linea:#D5DAE0}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 'Source Sans 3',Arial,sans-serif;color:var(--texto);background:var(--fondo)}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;line-height:1.15;color:var(--azul)}h1{font-size:clamp(2rem,4vw,3.2rem);margin:0 0 12px}h3{margin:36px 0 12px}
+nav{position:fixed;inset:0 auto 0 0;width:260px;background:var(--azul);color:#fff;padding:24px;overflow:auto;z-index:2}
+nav b{font:800 20px Montserrat;letter-spacing:.05em}nav small{display:block;margin:18px 0 4px;color:#AFC0D3}
+nav a{display:block;color:#fff;text-decoration:none;padding:5px 10px;border-left:3px solid transparent}nav a:hover{background:#ffffff14}nav a[aria-current]{border-color:var(--ambar);background:#ffffff1f}
+nav input{width:100%;margin-top:16px}
+main{margin-left:260px;padding:48px clamp(20px,5vw,72px) 80px;max-width:1300px}
+section{display:none}section.on{display:block}p{max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.box{border:1px solid var(--linea);padding:20px;background:#fff}.dark{background:var(--azul);color:#fff}
+.stage{min-height:300px;display:flex;align-items:center;justify-content:center;padding:32px;border:1px solid var(--linea)}.stage svg{width:min(100%,480px);max-height:240px}
+.box>svg{width:100%;height:90px}
+button,.btn{font:600 15px 'Source Sans 3',Arial;padding:10px 18px;border:2px solid var(--azul);background:#fff;color:var(--azul);border-radius:4px;cursor:pointer;min-height:44px}
+button.pri{background:var(--azul);color:#fff}button.acc{background:var(--ambar);border-color:var(--ambar);color:var(--azul)}button:disabled{opacity:.4;cursor:default}button[aria-pressed=true]{background:var(--azul);color:#fff}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--acero);border-radius:4px;background:#fff;color:var(--texto)}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sw{border:1px solid var(--linea);text-align:left;padding:0;color:var(--texto);border-width:1px}.sw i{display:block;height:110px}.sw span{display:block;padding:10px;font-weight:400}
+.hero{background:var(--azul);color:#fff;padding:48px 40px 140px;clip-path:polygon(0 0,100% 0,100% 72%,64% 100%,36% 100%,0 72%)}.hero h1{color:#fff}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--linea);padding:10px;text-align:left}
+.alert{padding:12px 16px;border:1px solid;margin:8px 0;border-radius:4px}
+pre{background:var(--suave);padding:16px;overflow:auto;font-size:13px}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--azul);color:#fff;padding:12px 18px;display:none;z-index:3}
+#menu{display:none}
+@media(max-width:800px){nav{transform:translateX(-100%)}nav.open{transform:none}main{margin:0;padding-top:72px}#menu{display:block;position:fixed;top:10px;right:10px;z-index:3}}
+@media print{nav,#menu,button{display:none!important}main{margin:0}section{display:block!important;break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<button id="menu">Menú</button><nav aria-label="Secciones"></nav><main></main><div id="toast" role="status"></div>
+<script>
+const A='#0B2A4A',G='#6B7785',O='#E8871E',W='#FFFFFF',K='#111111';
+const P=(p,c)=>`<polygon points="${p}" fill="${c}"/>`;
+const ico=(a,b,c)=>P('8,92 38,8 62,8 32,92',a)+P('65,8 95,92 71,92 53,41.6',b)+P('51.5,66 60.5,92 42.5,92',c);
+const V={color:[A,G,O,A],negativo:[W,W,W,W],negro:[K,K,K,K]};
+function logo(l='principal',v='color'){const[a,b,c,t]=V[v],i=ico(a,b,c);
+const tx=(x,y,s,w,txt,m='start')=>`<text x="${x}" y="${y}" font-family="Montserrat,Arial" font-weight="${s>40?800:600}" font-size="${s}" textLength="${w}" lengthAdjust="spacingAndGlyphs" text-anchor="${m}" fill="${t}">${txt}</text>`;
+const d={principal:['0 0 360 100',i+tx(124,58,62,230,'ADCM')+tx(124,88,22,230,'INDUSTRIAL C.A.')],
+horizontal:['0 0 600 100',i+tx(124,72,62,220,'ADCM')+tx(362,72,32,236,'INDUSTRIAL C.A.')],
+vertical:['0 0 240 215',`<g transform="translate(68 0)">${i}</g>`+tx(120,166,58,220,'ADCM','middle')+tx(120,204,21,220,'INDUSTRIAL C.A.','middle')],
+isotipo:['0 0 103 100',i]}[l];
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${d[0]}" role="img" aria-label="ADCM Industrial">${d[1]}</svg>`}
+const box=(h,t,cls='')=>`<div class="box ${cls}"><h3 style="margin-top:0${cls?';color:#fff':''}">${h}</h3>${t}</div>`;
+const grid=a=>`<div class="grid">${a.join('')}</div>`;
+const colors=[['Azul Profundo',A,'11 42 74','100 80 40 40','289 C','60 %'],['Blanco',W,'255 255 255','0 0 0 0','—','25 %'],['Gris Acero',G,'107 119 133','60 45 35 10','431 C','10 %'],['Ámbar Energía',O,'232 135 30','5 55 95 0','144 C','5 %']];
+const sw=(h,n,info='')=>`<button class="sw" data-copy="${h}" title="Copiar ${h}"><i style="background:${h}"></i><span><b>${n}</b><br>${h}<br>${info}</span></button>`;
+const use=(ok,t,style='',bg=W,v='color')=>`<div class="box" style="background:${bg}"><div style="${style}">${logo('principal',v).replace('<svg','<svg width="100%" height="80"')}</div><b style="color:${bg==W?'#1D2733':W}">${ok?'✓':'✗'} ${t}</b></div>`;
+const card=(t,h,bg)=>`<div class="box" style="background:${bg||'#F1F3F5'};min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">${h}<b style="color:${bg?W:A}">${t}</b></div>`;
+const mini=(l,v)=>logo(l,v).replace('<svg','<svg width="100%" height="70"');
+const tokens={color:{azul:A,acero:G,ambar:O,exito:'#1E7A4C',error:'#B3261E',info:'#1F5F99'},espacio:[4,8,16,24,32,48,64],radio:[2,4,8],fuente:{titulos:'Montserrat',texto:'Source Sans 3'}};
+const S=[
+['Marca','inicio','Introducción',`<div class="hero"><h1>Guía de marca ADCM Industrial</h1><p>Una sola forma de presentarnos en oficina, taller y campo.</p><div style="max-width:420px">${logo('principal','negativo')}</div></div>`+grid([box('Qué hacemos','<p>Alquiler y suministro de equipos, servicios industriales integrales, comercialización y ejecución de contratos.</p>'),box('A quién servimos','<p>Sectores industrial, energético, petrolero, construcción, manufacturero y comercial.</p>'),box('Qué defendemos','<p>Solidez, confiabilidad, precisión, alcance y compromiso operativo.</p>')])],
+['Marca','voz','Voz y tono',`<p>Hablamos como un equipo técnico serio: claro, preciso y sin exagerar.</p><table><tr><th>Atributo</th><th>Así sí</th><th>Así no</th></tr><tr><td>Preciso</td><td>“Entregamos el equipo en la fecha acordada en la orden.”</td><td>“Lo tendrá rapidísimo.”</td></tr><tr><td>Confiable</td><td>“Registramos cada mantenimiento en un informe.”</td><td>“Somos los mejores del mercado.”</td></tr><tr><td>Cercano</td><td>“Cuéntenos qué necesita su operación.”</td><td>“¡Aprovecha ya!”</td></tr></table>`],
+['Identidad','logo','Logotipo',`<p>Elija disposición y versión, y descargue el archivo.</p><div class="row" id="ls">${['principal','horizontal','vertical','isotipo'].map(x=>`<button data-l="${x}">${x}</button>`).join('')}</div><div class="row">${Object.keys(V).map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div><div class="stage" id="stage"></div><div class="row"><button class="pri" data-dl="svg">Descargar SVG</button><button data-dl="png">Descargar PNG</button></div>`],
+['Identidad','construccion','Construcción y espacio',`<p>La cumbre se apoya en planos de 24 unidades a 70,3°, separados por 3 unidades. Deje libre alrededor al menos X, un cuarto de la altura del isotipo.</p><div class="stage"><svg viewBox="-28 -28 159 156"><path d="M-25-25H128V125H-25Z" fill="none" stroke="${O}" stroke-dasharray="3"/>${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<path d="M${n*10} 0V100M0 ${n*10}H103" stroke="#B9C1CB" stroke-width=".3"/>`).join('')}${ico(A,G,O)}<text x="48" y="-10" font-size="9">X = 25 u</text></svg></div><h3>Tamaños mínimos</h3><table><tr><th>Versión</th><th>Impreso</th><th>Pantalla</th></tr><tr><td>Principal</td><td>30 mm</td><td>140 px</td></tr><tr><td>Horizontal</td><td>40 mm</td><td>180 px</td></tr><tr><td>Vertical</td><td>22 mm</td><td>90 px</td></tr><tr><td>Isotipo</td><td>8 mm</td><td>24 px</td></tr></table>`],
+['Identidad','usos','Usos correctos',grid([use(1,'Color sobre blanco'),use(1,'Negativo sobre azul','',A,'negativo'),use(1,'Una tinta','',W,'negro'),use(0,'No deformar','transform:scaleX(1.3) scaleY(.7)'),use(0,'No rotar','transform:rotate(-12deg)'),use(0,'No recolorear','filter:hue-rotate(140deg)'),use(0,'No aplicar sombras','filter:drop-shadow(6px 6px 3px #0008)'),use(0,'Sin contraste','','#33475E')])],
+['Identidad','color','Color',`<p>Haga clic en un color para copiar su HEX. Los porcentajes indican el peso en una composición. Valide CMYK y Pantone con guía física.</p>${grid(colors.map(c=>sw(c[1],c[0],`RGB ${c[2]}<br>CMYK ${c[3]}<br>Pantone ${c[4]}<br>Uso ${c[5]}`)))}<h3>Estados de interfaz</h3>${grid([sw('#1E7A4C','Éxito'),sw('#B3261E','Error'),sw('#1F5F99','Información'),sw('#F1F3F5','Fondo suave')])}<p>Ámbar nunca como color de texto sobre blanco: no alcanza el contraste necesario.</p>`],
+['Identidad','tipografia','Tipografía',`<div style="font:800 clamp(48px,10vw,110px)/1.1 Montserrat;color:${A}">Montserrat</div><p>Títulos y logotipo, pesos 600 a 800.</p><div style="font-size:clamp(40px,8vw,80px)">Source Sans 3</div><p>Texto, documentos e interfaces, pesos 400 y 600. Sustituto de sistema: Arial.</p><h3>Escala</h3><table>${[['Título 1',48,800],['Título 2',32,700],['Título 3',24,700],['Cuerpo',17,400],['Nota',14,400]].map(r=>`<tr><td style="font:${r[2]} ${r[1]}px ${r[1]>20?'Montserrat':'Source Sans 3'}">${r[0]}</td><td>${r[1]} px</td></tr>`).join('')}</table>`],
+['Aplicaciones','aplicaciones','Papelería y campo',grid([card('Tarjeta de presentación',mini('principal','color')+'<span>[Nombre] · [Cargo]<br>[Teléfono] · [Correo]</span>'),card('Factura y sello',mini('horizontal','negro')+'<span>Orden de servicio N.º [000]<br>RIF [J-00000000-0]</span>'),card('Señalética',mini('horizontal','negativo')+`<span style="height:8px;background:${O}"></span>`,A),card('Vehículos: puerta lateral',mini('horizontal','color')+`<span style="height:14px;background:${O}"></span>`),card('Uniformes: pecho izquierdo',mini('isotipo','negativo'),A),card('Avatar y marca de agua',`<div style="opacity:.18">${mini('isotipo','negro')}</div>`)])],
+['Design system','componentes','Componentes',`<h3>Botones</h3><div class="row"><button class="pri">Solicitar cotización</button><button class="acc">Reportar falla</button><button>Ver equipos</button><button class="pri" disabled>No disponible</button></div><h3>Formulario</h3><div class="row"><label>Equipo<br><input placeholder="Ej.: compresor"></label><label>Modalidad<br><select><option>Alquiler seco</option><option>Con operador</option><option>Servicio integrado</option></select></label></div><h3>Avisos</h3>${[['#1E7A4C','Orden registrada.'],['#B3261E','Falta el número de RIF. Escríbalo para continuar.'],['#1F5F99','Mantenimiento programado para este equipo.']].map(a=>`<div class="alert" style="border-color:${a[0]};color:${a[0]}">${a[1]}</div>`).join('')}<h3>Tabla (datos de ejemplo)</h3><table><tr><th>Equipo</th><th>Modalidad</th><th>Estado</th></tr><tr><td>Compresor</td><td>Con operador</td><td>En campo</td></tr><tr><td>Grúa</td><td>Alquiler seco</td><td>Disponible</td></tr></table>`],
+['Design system','tokens','Tokens',`<p>Valores base para desarrollo web.</p><div class="row">${tokens.espacio.map(n=>`<div title="${n}px" style="width:${n}px;height:${n}px;background:${O}"></div>`).join('')}</div><p>Espaciado: ${tokens.espacio.join(', ')} px. Radios: ${tokens.radio.join(', ')} px.</p><pre>:root{\n  --azul:${A};\n  --acero:${G};\n  --ambar:${O};\n}</pre><div class="row"><button class="pri" data-json>Descargar tokens.json</button><button onclick="print()">Imprimir o guardar PDF</button></div>`]];
+const nav=document.querySelector('nav'),main=document.querySelector('main');let g='';
+nav.innerHTML='<b>ADCM</b> INDUSTRIAL<input type="search" placeholder="Buscar" aria-label="Buscar">'+S.map(s=>(s[0]!=g?`<small>${g=s[0]}</small>`:'')+`<a href="#${s[1]}">${s[2]}</a>`).join('');
+main.innerHTML=S.map(s=>`<section id="s-${s[1]}">${s[1]=='inicio'?'':`<h1>${s[2]}</h1>`}${s[3]}</section>`).join('');
+let L='principal',C='color';
+function draw(){const e=document.getElementById('stage');e.innerHTML=logo(L,C);e.style.background=C=='negativo'?A:W;document.querySelectorAll('[data-l],[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L||b.dataset.v==C))}
+function route(){const h=location.hash.slice(1),id=S.some(s=>s[1]==h)?h:'inicio';main.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+id));nav.querySelectorAll('a').forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));nav.classList.remove('open');scrollTo(0,0)}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove()}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
+nav.querySelector('input').oninput=e=>{const q=e.target.value.toLowerCase();nav.querySelectorAll('a').forEach(a=>{const t=document.getElementById('s-'+a.hash.slice(1)).textContent;a.style.display=(a.textContent+t).toLowerCase().includes(q)?'':'none'})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id=='menu')nav.classList.toggle('open');
+if(d.l){L=d.l;draw()}if(d.v){C=d.v;draw()}
+if(d.copy)navigator.clipboard.writeText(d.copy).then(()=>toast(d.copy+' copiado'),()=>toast('No se pudo copiar: '+d.copy));
+if('json'in d)save(new Blob([JSON.stringify(tokens,null,2)],{type:'application/json'}),'tokens.json');
+if(d.dl){const s=logo(L,C),n=`ADCM_${L}_${C}.`,blob=new Blob([s],{type:'image/svg+xml'});if(d.dl=='svg')return save(blob,n+'svg');
+const[, ,w,h]=s.match(/viewBox="([^"]+)/)[1].split(' ').map(Number),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w*5;c.height=h*5;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(x=>save(x,n+'png'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg',`<svg width="${w*5}" height="${h*5}"`))}});
+addEventListener('hashchange',route);route();draw();
+</script></body></html>
